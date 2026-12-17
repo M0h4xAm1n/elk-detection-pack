@@ -1,0 +1,35 @@
+# ---------------------------------------------------------------------------
+# Modèle de règle Sigma : squelette à remplir.
+# Copier ce fichier, le renommer Rxx-<eventid>-<slug>.yml, puis remplacer
+# chaque <placeholder>. Ne pas commiter une règle qui contient encore
+# un placeholder.
+# ---------------------------------------------------------------------------
+
+title: <Titre court et explicite>
+id: <UUID v4, en générer un nouveau>
+status: experimental        # experimental | test | stable
+description: <Ce que la règle détecte, en une phrase>
+references:
+  - <lien vers la documentation ou le billet qui décrit l'attaque>
+author: M0h4xAm1n
+date: <AAAA-MM-JJ>
+
+logsource:
+  product: windows
+  service: security         # security | system | sysmon | ...
+  # category: process_creation   # à utiliser pour une source Sysmon
+
+detection:
+  selection:
+    event.code: <code événement>
+    <champ>: <valeur attendue>
+  condition: selection
+
+falsepositives:
+  - <cas légitime connu qui déclenchera la règle>
+
+level: medium               # informational | low | medium | high | critical
+
+tags:
+  - attack.<tactique>       # ex. attack.credential_access
+  - attack.t<TXXXX>         # ex. attack.t1110

@@ -1,0 +1,26 @@
+elk-detection-pack - squelette pret a pousser sur GitHub
+
+Le depot doit etre PRIVE dans les deux cas.
+
+Option A - via l'interface GitHub (le plus simple, 2 minutes)
+1. github.com/new -> Repository name : elk-detection-pack -> cocher Private -> Create repository
+2. Sur la page du depot vide, cliquer "uploading an existing file"
+3. Ouvrir le dossier elk-detection-pack decompresse, puis glisser son contenu
+   (README.md, .gitignore, rules/, logs/, tests/, docs/) dans la page
+4. Message de commit : "Ajoute le squelette du pack de detection" -> Commit changes
+
+Attention : Windows masque le fichier .gitignore (fichier cache).
+Affichage -> cocher "Elements masques" pour le voir et l'inclure.
+
+Option B - en ligne de commande
+  cd elk-detection-pack
+  git init -b main
+  git add .
+  git commit -m "Ajoute le squelette du pack de detection"
+  git remote add origin https://github.com/M0h4xAm1n/elk-detection-pack.git
+  git push -u origin main
+
+Ensuite, le travail reste le meme dans les deux cas :
+- mesurer dans Kibana les frequences des 5 evenements (docs/events-baseline.md)
+- choisir le seuil de R01 a partir de ces mesures
+- provoquer l'activite dans le lab et verifier que l'alerte se declenche

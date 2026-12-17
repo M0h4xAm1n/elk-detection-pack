@@ -1,0 +1,15 @@
+# Secrets et configuration locale
+.env
+*.env
+*.key
+*.pem
+secrets/
+config.local.*
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Logs temporaires (les échantillons versionnés sont explicitement ajoutés)
+*.log
+!logs/samples/*.log
